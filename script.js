@@ -173,35 +173,59 @@ document.addEventListener('DOMContentLoaded', () => {
     header.classList.toggle('scrolled', window.scrollY > 30);
   }, { passive: true });
 
-  // ─── Contact Form Handling ────────────────────────────────
+  // ─── Contact Form Handling (Formspree Integration) ────────
   const contactForm = document.getElementById('contact-form');
   const formMessage = document.getElementById('form-message');
 
-  contactForm.addEventListener('submit', function (e) {
-    e.preventDefault();
+  if (contactForm) {
+    contactForm.addEventListener('submit', async function (e) {
+      e.preventDefault();
 
-    const name = this.elements['name'].value.trim();
-    const email = this.elements['email'].value.trim();
-    const subject = this.elements['subject'].value.trim();
-    const message = this.elements['message'].value.trim();
+      const name = this.elements['name'].value.trim();
+      const email = this.elements['email'].value.trim();
+      const subject = this.elements['subject'].value.trim();
+      const message = this.elements['message'].value.trim();
 
-    if (!name || !email || !subject || !message) {
-      showFormMessage('Please fill in all fields.', 'error');
-      return;
-    }
+      if (!name || !email || !subject || !message) {
+        showFormMessage('Please fill in all required fields.', 'error');
+        return;
+      }
 
-    // Simulate send
-    const btn = this.querySelector('.btn-submit');
-    btn.textContent = '⚡ Sending...';
-    btn.disabled = true;
+      const btn = this.querySelector('.btn-submit');
+      const originalText = btn.textContent;
+      btn.textContent = '⚡ Sending message...';
+      btn.disabled = true;
 
-    setTimeout(() => {
-      showFormMessage('Thank you! Your message has been sent successfully. I will get back to you soon.', 'success');
-      contactForm.reset();
-      btn.textContent = 'Send Message';
-      btn.disabled = false;
-    }, 1500);
-  });
+      try {
+        const formData = new FormData(contactForm);
+        const response = await fetch('https://formspree.io/f/xkjngqjb', {
+          method: 'POST',
+          body: formData,
+          headers: {
+            'Accept': 'application/json'
+          }
+        });
+
+        if (response.ok) {
+          showFormMessage('🎉 Thank you! Your message has been sent successfully. I will get back to you soon!', 'success');
+          contactForm.reset();
+        } else {
+          const data = await response.json();
+          if (data && data.errors) {
+            const errorMsg = data.errors.map(err => err.message).join(', ');
+            showFormMessage(`⚠️ ${errorMsg}`, 'error');
+          } else {
+            showFormMessage('⚠️ Oops! There was a problem sending your message. Please try again or email me directly at kumailabbas9246@gmail.com.', 'error');
+          }
+        }
+      } catch (error) {
+        showFormMessage('⚠️ Network error. Please check your connection or email me directly at kumailabbas9246@gmail.com.', 'error');
+      } finally {
+        btn.textContent = originalText;
+        btn.disabled = false;
+      }
+    });
+  }
 
   function showFormMessage(text, type) {
     formMessage.textContent = text;
@@ -210,7 +234,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     setTimeout(() => {
       formMessage.style.display = 'none';
-    }, 6000);
+    }, 7000);
   }
 
 
