@@ -1,1082 +1,223 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kumail Abbas — Software Engineer | Web & Mobile Developer</title>
-  <meta name="description"
-    content="Portfolio of Kumail Abbas — Software Engineering student at NUML University, Islamabad. Skilled in PHP, React, Flutter, MySQL, and AI/ML. Seeking internship or junior developer roles." />
-  <meta name="keywords"
-    content="Kumail Abbas, Software Engineer, Web Developer, Flutter, React, PHP, NUML, Portfolio" />
-  <meta name="author" content="Kumail Abbas" />
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CodeAlpha Tasks — Kumail Abbas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #090a0f;
+      --card-bg: rgba(255, 255, 255, 0.03);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --text: #f0f2f5;
+      --text-muted: #8e95a5;
+      --accent: #6366f1;
+      --accent-glow: rgba(99, 102, 241, 0.2);
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.5rem;
+      position: relative;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: '';
+      position: absolute;
+      width: 450px;
+      height: 450px;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.15), transparent 70%);
+      top: 10%;
+      left: 15%;
+      pointer-events: none;
+      filter: blur(50px);
+    }
+    body::after {
+      content: '';
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(217, 119, 6, 0.12), transparent 70%);
+      bottom: 10%;
+      right: 15%;
+      pointer-events: none;
+      filter: blur(50px);
+    }
+    .container {
+      max-width: 900px;
+      width: 100%;
+      position: relative;
+      z-index: 2;
+      text-align: center;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 1rem;
+      background: rgba(99, 102, 241, 0.1);
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      border-radius: 999px;
+      font-size: 0.85rem;
+      color: #a5b4fc;
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+    }
+    h1 span {
+      background: linear-gradient(135deg, #fff 30%, #a5b4fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    p.subtitle {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      max-width: 580px;
+      margin: 0 auto 3rem;
+      line-height: 1.6;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      text-align: left;
+    }
+    .task-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 2rem;
+      text-decoration: none;
+      color: inherit;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      backdrop-filter: blur(12px);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .task-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(99, 102, 241, 0.4);
+      box-shadow: 0 20px 40px -15px var(--accent-glow);
+    }
+    .task-num {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #818cf8;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.75rem;
+    }
+    .task-card h2 {
+      font-size: 1.45rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+      color: #fff;
+    }
+    .task-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.55;
+      margin-bottom: 1.5rem;
+      flex-grow: 1;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1.5rem;
+    }
+    .tag {
+      font-size: 0.75rem;
+      padding: 0.2rem 0.6rem;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 6px;
+      color: #cbd5e1;
+    }
+    .card-footer {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #818cf8;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+    .task-card:hover .card-footer svg {
+      transform: translateX(4px);
+    }
+    .card-footer svg {
+      width: 18px;
+      height: 18px;
+      transition: transform 0.2s ease;
+    }
+    footer {
+      margin-top: 4rem;
+      color: #64748b;
+      font-size: 0.9rem;
+    }
+  </style>
 </head>
-
 <body>
+  <div class="container">
+    <div class="badge">CodeAlpha Internship</div>
+    <h1><span>Internship Tasks Hub</span></h1>
+    <p class="subtitle">Completed front-end development tasks by Kumail Abbas. Select a task below to launch the live application.</p>
 
-  <!-- ===== Animated Background ===== -->
-  <div class="bg-blobs" aria-hidden="true">
-    <div class="blob blob-1"></div>
-    <div class="blob blob-2"></div>
-    <div class="blob blob-3"></div>
-    <div class="blob blob-4"></div>
-  </div>
-  <div class="floating-symbols" aria-hidden="true">
-    <span class="floating-symbol">{ }</span>
-    <span class="floating-symbol">&lt; /&gt;</span>
-    <span class="floating-symbol">( )</span>
-    <span class="floating-symbol">[ ]</span>
-    <span class="floating-symbol">=&gt; {}</span>
-    <span class="floating-symbol">fn()</span>
-  </div>
+    <div class="grid">
+      <a href="./portfolio/" class="task-card">
+        <span class="task-num">Task 01</span>
+        <h2>Personal Portfolio</h2>
+        <p>A full-featured personal developer portfolio with dynamic sections, skills showcase, project catalog, and functional contact form.</p>
+        <div class="tags">
+          <span class="tag">HTML5</span>
+          <span class="tag">CSS3</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">Formspree</span>
+        </div>
+        <div class="card-footer">
+          Launch Portfolio
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+      </a>
 
-  <!-- ===== Header ===== -->
-  <header class="header" id="header">
-    <div class="container">
-      <a href="#home" class="logo">Kumail Abbas</a>
-
-      <!-- Desktop Nav -->
-      <nav class="nav-desktop" aria-label="Main navigation">
-        <a href="#home" class="nav-link active" data-section="home">Home</a>
-        <a href="#about" class="nav-link" data-section="about">About</a>
-        <a href="#skills" class="nav-link" data-section="skills">Skills</a>
-        <a href="#projects" class="nav-link" data-section="projects">Projects</a>
-        <a href="#education" class="nav-link" data-section="education">Education</a>
-        <a href="#contact" class="nav-link" data-section="contact">Contact</a>
-      </nav>
-
-      <div class="header-actions">
-        <!-- GitHub -->
-        <a href="https://github.com/kumailabbas9246-creator" target="_blank" rel="noopener noreferrer" class="icon-btn"
-          aria-label="GitHub">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round">
-            <path
-              d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
-            <path d="M9 18c-4.51 2-5-2-7-2" />
-          </svg>
-        </a>
-        <!-- LinkedIn -->
-        <a href="https://www.linkedin.com/in/kumail-abbas-909027379" target="_blank" rel="noopener noreferrer"
-          class="icon-btn" aria-label="LinkedIn">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round">
-            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-            <rect width="4" height="12" x="2" y="9" />
-            <circle cx="4" cy="4" r="2" />
-          </svg>
-        </a>
-        <!-- Contact Button (Desktop) -->
-        <a href="#contact" class="btn-contact-header">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round">
-            <rect width="20" height="16" x="2" y="4" rx="2" />
-            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-          </svg>
-          Contact Me
-        </a>
-
-        <!-- Mobile Toggle -->
-        <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle menu">
-          <svg id="menu-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="4" x2="20" y1="12" y2="12" />
-            <line x1="4" x2="20" y1="6" y2="6" />
-            <line x1="4" x2="20" y1="18" y2="18" />
-          </svg>
-          <svg id="close-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none">
-            <path d="M18 6 6 18" />
-            <path d="m6 6 12 12" />
-          </svg>
-        </button>
-      </div>
-    </div>
-
-    <!-- Mobile Menu -->
-    <div class="mobile-menu" id="mobile-menu">
-      <a href="#home" class="nav-link" data-section="home">Home</a>
-      <a href="#about" class="nav-link" data-section="about">About</a>
-      <a href="#skills" class="nav-link" data-section="skills">Skills</a>
-      <a href="#projects" class="nav-link" data-section="projects">Projects</a>
-      <a href="#education" class="nav-link" data-section="education">Education</a>
-      <a href="#contact" class="nav-link" data-section="contact">Contact</a>
-      <a href="#contact" class="btn-contact-mobile">
-        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect width="20" height="16" x="2" y="4" rx="2" />
-          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-        </svg>
-        Contact Me
+      <a href="./image-gallery/" class="task-card">
+        <span class="task-num">Task 02</span>
+        <h2>Lumière Gallery</h2>
+        <p>An aesthetic, editorial photography gallery with 36 curated high-resolution captures, live tone filters, EXIF lightbox, and instant downloads.</p>
+        <div class="tags">
+          <span class="tag">Gallery</span>
+          <span class="tag">Image Filters</span>
+          <span class="tag">Lightbox</span>
+          <span class="tag">Downloads</span>
+        </div>
+        <div class="card-footer">
+          Launch Image Gallery
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
       </a>
     </div>
-  </header>
 
-  <main>
-
-    <!-- ===== Hero Section ===== -->
-    <section id="home" class="hero">
-      <div class="container">
-        <div class="hero-grid">
-          <div class="hero-content">
-
-            <!-- Developer Status Badge -->
-            <div class="dev-status">
-              <span class="status-dot">
-                <span class="status-dot-ping"></span>
-                <span class="status-dot-core"></span>
-              </span>
-              <span class="status-text color-green" id="dev-status-text">
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
-                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="16 18 22 12 16 6" />
-                  <polyline points="8 6 2 12 8 18" />
-                </svg>
-                Coding...
-              </span>
-            </div>
-
-            <h1 class="hero-title">
-              <span class="hero-title-line">Hi, I'm Kumail Abbas</span>
-              <span class="hero-title-gradient">Software Engineer</span>
-            </h1>
-
-            <!-- Terminal -->
-            <div class="terminal">
-              <div class="terminal-dots">
-                <span class="terminal-dot red"></span>
-                <span class="terminal-dot yellow"></span>
-                <span class="terminal-dot green"></span>
-                <span class="terminal-label">terminal</span>
-              </div>
-              <div class="terminal-line">
-                <span class="terminal-prompt">$</span>
-                <span id="terminal-code" class="terminal-code"></span>
-                <span class="terminal-cursor"></span>
-              </div>
-            </div>
-
-            <p class="hero-description">
-              Software Engineering student (CGPA 3.55/4.0) experienced in PHP/MySQL full-stack development, Flutter
-              cross-platform mobile apps, and React. Seeking internship or junior developer roles.
-            </p>
-
-            <div class="hero-buttons">
-              <a href="#contact" class="btn-primary">
-                Get in Touch
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M5 12h14" />
-                  <path d="m12 5 7 7-7 7" />
-                </svg>
-              </a>
-              <a href="#projects" class="btn-outline">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
-                  <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
-                </svg>
-                View Projects
-              </a>
-              <a href="#" onclick="generateAndDownloadResume(); return false;" class="btn-outline btn-resume">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                  <polyline points="14 2 14 8 20 8" />
-                  <line x1="12" y1="18" x2="12" y2="12" />
-                  <polyline points="9 15 12 18 15 15" />
-                </svg>
-                Download CV
-              </a>
-            </div>
-
-            <div class="hero-social">
-              <span class="hero-social-label">Follow me on:</span>
-              <div class="hero-social-links">
-                <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="social-btn"
-                  aria-label="GitHub">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path
-                      d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
-                    <path d="M9 18c-4.51 2-5-2-7-2" />
-                  </svg>
-                </a>
-                <a href="https://www.linkedin.com/in/kumail-abbas-909027379" target="_blank" rel="noopener noreferrer"
-                  class="social-btn" aria-label="LinkedIn">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-                    <rect width="4" height="12" x="2" y="9" />
-                    <circle cx="4" cy="4" r="2" />
-                  </svg>
-                </a>
-                <a href="mailto:kumailabbas9246@gmail.com" class="social-btn" aria-label="Email">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect width="20" height="16" x="2" y="4" rx="2" />
-                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-                  </svg>
-                </a>
-              </div>
-            </div>
-
-          </div>
-
-          <!-- Hero Visual / Avatar -->
-          <div class="hero-visual">
-            <div class="avatar-wrapper reveal-scale">
-              <div class="avatar-glow"></div>
-              <div class="avatar-ring">
-                <img src="profile.jpg" alt="Kumail Abbas" class="avatar-img" />
-              </div>
-              <div class="avatar-badge">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="16 18 22 12 16 6" />
-                  <polyline points="8 6 2 12 8 18" />
-                </svg>
-              </div>
-
-              <!-- Floating Icons -->
-              <div class="float-icon float-icon-1">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M17 8h1a4 4 0 1 1 0 8h-1" />
-                  <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z" />
-                  <line x1="6" x2="6" y1="2" y2="4" />
-                  <line x1="10" x2="10" y1="2" y2="4" />
-                  <line x1="14" x2="14" y1="2" y2="4" />
-                </svg>
-              </div>
-              <div class="float-icon float-icon-2">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="m8 2 1.88 1.88" />
-                  <path d="M14.12 3.88 16 2" />
-                  <path d="M9 7.13v-1a3.003 3.003 0 1 1 6 0v1" />
-                  <path d="M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6" />
-                </svg>
-              </div>
-              <div class="float-icon float-icon-3">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="4 17 10 11 4 5" />
-                  <line x1="12" x2="20" y1="19" y2="19" />
-                </svg>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== About Section ===== -->
-    <section id="about">
-      <div class="container">
-        <div class="about-grid">
-
-          <!-- Left Card -->
-          <div class="about-card reveal-left">
-            <div class="about-divider">
-              <div class="about-divider-line"></div>
-              <span class="about-divider-text">About Me</span>
-              <div class="about-divider-line"></div>
-            </div>
-            <p class="about-text">
-              I'm a passionate Software Engineering student at NUML University, Islamabad, with a strong CGPA of
-              3.55/4.0. I specialize in building full-stack web applications and cross-platform mobile apps that solve
-              real-world problems.
-            </p>
-            <p class="about-text">
-              My experience spans PHP/MySQL backend development, Flutter mobile applications with offline capabilities,
-              and location-based algorithm implementation. I'm actively seeking internship or junior developer roles in
-              Web Development, Mobile Application Development, or AI/ML.
-            </p>
-            <div class="about-list">
-              <h3>What I bring to the table:</h3>
-              <div class="about-list-item">
-                <span class="about-list-check">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"
-                    stroke-linejoin="round">
-                    <path d="M5 13l4 4L19 7" />
-                  </svg>
-                </span>
-                <span>Full-stack development with PHP/MySQL and React</span>
-              </div>
-              <div class="about-list-item">
-                <span class="about-list-check">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"
-                    stroke-linejoin="round">
-                    <path d="M5 13l4 4L19 7" />
-                  </svg>
-                </span>
-                <span>Flutter cross-platform mobile app development</span>
-              </div>
-              <div class="about-list-item">
-                <span class="about-list-check">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"
-                    stroke-linejoin="round">
-                    <path d="M5 13l4 4L19 7" />
-                  </svg>
-                </span>
-                <span>Database design with MySQL, MongoDB & SQLite</span>
-              </div>
-              <div class="about-list-item">
-                <span class="about-list-check">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"
-                    stroke-linejoin="round">
-                    <path d="M5 13l4 4L19 7" />
-                  </svg>
-                </span>
-                <span>AI/ML fundamentals & REST API integration</span>
-              </div>
-              <div class="about-list-item">
-                <span class="about-list-check">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"
-                    stroke-linejoin="round">
-                    <path d="M5 13l4 4L19 7" />
-                  </svg>
-                </span>
-                <span>Community leadership & collaborative delivery</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Right Side -->
-          <div class="reveal-right">
-            <h2 class="about-right-title">
-              Turning <span class="gradient-text">Ideas</span> into <span class="gradient-text">Reality</span>
-            </h2>
-            <p class="about-right-text">
-              As a Software Engineering student at NUML with a strong academic record and hands-on project experience,
-              I'm dedicated to building elegant, efficient solutions that make a difference.
-            </p>
-            <div class="stats-grid">
-              <div class="stat-card reveal">
-                <div class="stat-number">3.55</div>
-                <div class="stat-label">CGPA / 4.0</div>
-              </div>
-              <div class="stat-card reveal">
-                <div class="stat-number">2+</div>
-                <div class="stat-label">Projects Built</div>
-              </div>
-              <div class="stat-card reveal">
-                <div class="stat-number">5+</div>
-                <div class="stat-label">Languages Known</div>
-              </div>
-              <div class="stat-card reveal">
-                <div class="stat-number">10+</div>
-                <div class="stat-label">Technologies</div>
-              </div>
-            </div>
-
-            <!-- Languages Spoken -->
-            <div class="languages-row reveal">
-              <span class="lang-badge"><span class="lang-badge-dot"></span> English (Fluent)</span>
-              <span class="lang-badge"><span class="lang-badge-dot"></span> Urdu (Fluent)</span>
-              <span class="lang-badge"><span class="lang-badge-dot"></span> Pashto (Mother Tongue)</span>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== Skills Section ===== -->
-    <section id="skills">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-badge">My Expertise</span>
-          <h2 class="section-title">Technical <span class="gradient-text">Skills</span></h2>
-          <p class="section-subtitle">
-            My technology stack is carefully chosen to deliver high-performance, scalable, and maintainable applications
-            across web and mobile platforms.
-          </p>
-        </div>
-
-        <div class="skills-grid stagger-children">
-
-          <!-- Java -->
-          <div class="skill-card reveal">
-            <div class="skill-icon red-orange">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="16 18 22 12 16 6" />
-                <polyline points="8 6 2 12 8 18" />
-              </svg>
-            </div>
-            <h3 class="skill-name">Java</h3>
-            <div class="skill-bar-track">
-              <div class="skill-bar-fill red-orange" data-width="80%"></div>
-            </div>
-          </div>
-
-          <!-- Python -->
-          <div class="skill-card reveal">
-            <div class="skill-icon blue-cyan">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="16 18 22 12 16 6" />
-                <polyline points="8 6 2 12 8 18" />
-              </svg>
-            </div>
-            <h3 class="skill-name">Python</h3>
-            <div class="skill-bar-track">
-              <div class="skill-bar-fill blue-cyan" data-width="75%"></div>
-            </div>
-          </div>
-
-          <!-- C++ -->
-          <div class="skill-card reveal">
-            <div class="skill-icon blue-indigo">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="16 18 22 12 16 6" />
-                <polyline points="8 6 2 12 8 18" />
-              </svg>
-            </div>
-            <h3 class="skill-name">C++</h3>
-            <div class="skill-bar-track">
-              <div class="skill-bar-fill blue-indigo" data-width="78%"></div>
-            </div>
-          </div>
-
-          <!-- C# -->
-          <div class="skill-card reveal">
-            <div class="skill-icon purple-violet">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="16 18 22 12 16 6" />
-                <polyline points="8 6 2 12 8 18" />
-              </svg>
-            </div>
-            <h3 class="skill-name">C#</h3>
-            <div class="skill-bar-track">
-              <div class="skill-bar-fill purple-violet" data-width="70%"></div>
-            </div>
-          </div>
-
-          <!-- Dart -->
-          <div class="skill-card reveal">
-            <div class="skill-icon sky-blue">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="16 18 22 12 16 6" />
-                <polyline points="8 6 2 12 8 18" />
-              </svg>
-            </div>
-            <h3 class="skill-name">Dart</h3>
-            <div class="skill-bar-track">
-              <div class="skill-bar-fill sky-blue" data-width="82%"></div>
-            </div>
-          </div>
-
-          <!-- HTML/CSS/JS -->
-          <div class="skill-card reveal">
-            <div class="skill-icon orange-amber">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="16 18 22 12 16 6" />
-                <polyline points="8 6 2 12 8 18" />
-              </svg>
-            </div>
-            <h3 class="skill-name">HTML/CSS/JS</h3>
-            <div class="skill-bar-track">
-              <div class="skill-bar-fill orange-amber" data-width="88%"></div>
-            </div>
-          </div>
-
-          <!-- React -->
-          <div class="skill-card reveal">
-            <div class="skill-icon cyan-teal">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="16 18 22 12 16 6" />
-                <polyline points="8 6 2 12 8 18" />
-              </svg>
-            </div>
-            <h3 class="skill-name">React</h3>
-            <div class="skill-bar-track">
-              <div class="skill-bar-fill cyan-teal" data-width="80%"></div>
-            </div>
-          </div>
-
-          <!-- PHP -->
-          <div class="skill-card reveal">
-            <div class="skill-icon indigo-purple">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect width="18" height="18" x="3" y="3" rx="2" ry="2" />
-                <line x1="3" x2="21" y1="9" y2="9" />
-                <line x1="3" x2="21" y1="15" y2="15" />
-                <line x1="9" x2="9" y1="9" y2="21" />
-                <line x1="15" x2="15" y1="9" y2="21" />
-              </svg>
-            </div>
-            <h3 class="skill-name">PHP</h3>
-            <div class="skill-bar-track">
-              <div class="skill-bar-fill indigo-purple" data-width="85%"></div>
-            </div>
-          </div>
-
-          <!-- Flutter -->
-          <div class="skill-card reveal">
-            <div class="skill-icon emerald-teal">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect width="7" height="14" x="8.5" y="2" rx="1" />
-                <path d="M18.5 10H20a2 2 0 0 1 0 4h-1.5" />
-                <path d="M5.5 10H4a2 2 0 0 0 0 4h1.5" />
-                <path d="M12 16v4" />
-                <path d="M12 2v2" />
-              </svg>
-            </div>
-            <h3 class="skill-name">Flutter</h3>
-            <div class="skill-bar-track">
-              <div class="skill-bar-fill emerald-teal" data-width="83%"></div>
-            </div>
-          </div>
-
-          <!-- MySQL -->
-          <div class="skill-card reveal">
-            <div class="skill-icon blue-indigo">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <ellipse cx="12" cy="5" rx="9" ry="3" />
-                <path d="M3 5V19A9 3 0 0 0 21 19V5" />
-                <path d="M3 12A9 3 0 0 0 21 12" />
-              </svg>
-            </div>
-            <h3 class="skill-name">MySQL</h3>
-            <div class="skill-bar-track">
-              <div class="skill-bar-fill blue-indigo" data-width="85%"></div>
-            </div>
-          </div>
-
-          <!-- MongoDB -->
-          <div class="skill-card reveal">
-            <div class="skill-icon green-emerald">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <ellipse cx="12" cy="5" rx="9" ry="3" />
-                <path d="M3 5V19A9 3 0 0 0 21 19V5" />
-                <path d="M3 12A9 3 0 0 0 21 12" />
-              </svg>
-            </div>
-            <h3 class="skill-name">MongoDB</h3>
-            <div class="skill-bar-track">
-              <div class="skill-bar-fill green-emerald" data-width="70%"></div>
-            </div>
-          </div>
-
-          <!-- SQLite -->
-          <div class="skill-card reveal">
-            <div class="skill-icon amber-yellow">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <ellipse cx="12" cy="5" rx="9" ry="3" />
-                <path d="M3 5V19A9 3 0 0 0 21 19V5" />
-                <path d="M3 12A9 3 0 0 0 21 12" />
-              </svg>
-            </div>
-            <h3 class="skill-name">SQLite</h3>
-            <div class="skill-bar-track">
-              <div class="skill-bar-fill amber-yellow" data-width="78%"></div>
-            </div>
-          </div>
-
-          <!-- Git -->
-          <div class="skill-card reveal">
-            <div class="skill-icon rose-red">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="18" cy="18" r="3" />
-                <circle cx="6" cy="6" r="3" />
-                <path d="M6 21V9a9 9 0 0 0 9 9" />
-              </svg>
-            </div>
-            <h3 class="skill-name">Git</h3>
-            <div class="skill-bar-track">
-              <div class="skill-bar-fill rose-red" data-width="80%"></div>
-            </div>
-          </div>
-
-          <!-- Figma -->
-          <div class="skill-card reveal">
-            <div class="skill-icon pink-rose">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M5 5.5A3.5 3.5 0 0 1 8.5 2H12v7H8.5A3.5 3.5 0 0 1 5 5.5z" />
-                <path d="M12 2h3.5a3.5 3.5 0 1 1 0 7H12V2z" />
-                <path d="M12 12.5a3.5 3.5 0 1 1 7 0 3.5 3.5 0 1 1-7 0z" />
-                <path d="M5 19.5A3.5 3.5 0 0 1 8.5 16H12v3.5a3.5 3.5 0 1 1-7 0z" />
-                <path d="M5 12.5A3.5 3.5 0 0 1 8.5 9H12v7H8.5A3.5 3.5 0 0 1 5 12.5z" />
-              </svg>
-            </div>
-            <h3 class="skill-name">Figma</h3>
-            <div class="skill-bar-track">
-              <div class="skill-bar-fill pink-rose" data-width="72%"></div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== Projects Section ===== -->
-    <section id="projects">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-badge">My Work</span>
-          <h2 class="section-title">Featured <span class="gradient-text">Projects</span></h2>
-          <p class="section-subtitle">
-            A showcase of my recent work, demonstrating my skills and expertise in web and mobile development.
-          </p>
-        </div>
-
-        <div class="projects-grid">
-
-          <!-- Project 1: Art & Craft Handicraft Store -->
-          <div class="project-card reveal">
-            <div class="project-image">
-              <div class="project-illustration">🛒</div>
-              <div class="project-image-overlay">
-                <a href="#" class="btn-outline"
-                  style="border-color: white; color: white; padding: 0.5rem 1rem; font-size: 0.85rem;">
-                  View Project
-                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                    <polyline points="15 3 21 3 21 9" />
-                    <line x1="10" x2="21" y1="14" y2="3" />
-                  </svg>
-                </a>
-              </div>
-            </div>
-            <div class="project-body">
-              <h3 class="project-title">Art & Craft Handicraft Store</h3>
-              <div class="project-role">Team Member — Web Application</div>
-              <ul class="project-desc">
-                <li>Developed end-to-end e-commerce platform for traditional handcrafted products with PHP backend and
-                  MySQL database.</li>
-                <li>Designed responsive UI to bridge artisans with digital customers, improving product discoverability
-                  and accessibility.</li>
-              </ul>
-              <div class="project-tags">
-                <span class="project-tag">HTML</span>
-                <span class="project-tag">CSS</span>
-                <span class="project-tag">JavaScript</span>
-                <span class="project-tag">PHP</span>
-                <span class="project-tag">MySQL</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Project 2: Blood Donation Finder -->
-          <div class="project-card reveal">
-            <div class="project-image">
-              <div class="project-illustration">🩸</div>
-              <div class="project-image-overlay">
-                <a href="#" class="btn-outline"
-                  style="border-color: white; color: white; padding: 0.5rem 1rem; font-size: 0.85rem;">
-                  View Project
-                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                    <polyline points="15 3 21 3 21 9" />
-                    <line x1="10" x2="21" y1="14" y2="3" />
-                  </svg>
-                </a>
-              </div>
-            </div>
-            <div class="project-body">
-              <h3 class="project-title">Blood Donation Finder</h3>
-              <div class="project-role">Flutter Developer — Mobile App</div>
-              <ul class="project-desc">
-                <li>Built offline-capable cross-platform mobile app using SQLite for persistent donor-patient matching
-                  without internet dependency.</li>
-                <li>Implemented Haversine formula for location-based donor search within 50 km radius, improving
-                  response time in medical emergencies.</li>
-              </ul>
-              <div class="project-tags">
-                <span class="project-tag">Flutter</span>
-                <span class="project-tag">Dart</span>
-                <span class="project-tag">SQLite</span>
-                <span class="project-tag">Android Studio</span>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== Education Section ===== -->
-    <section id="education">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-badge">My Journey</span>
-          <h2 class="section-title">Education & <span class="gradient-text">Achievements</span></h2>
-          <p class="section-subtitle">
-            My academic journey and key achievements along the way.
-          </p>
-        </div>
-
-        <div class="education-timeline">
-          <!-- BS Software Engineering -->
-          <div class="education-item reveal">
-            <div class="education-dot"></div>
-            <div class="education-card">
-              <span class="education-date">2023 – 2027</span>
-              <h3 class="education-degree">Bachelor of Software Engineering</h3>
-              <p class="education-school">NUML — National University of Modern Languages, Islamabad</p>
-              <p class="education-detail">CGPA: 3.55 / 4.0 — Maintained above 3.5 throughout</p>
-            </div>
-          </div>
-
-          <!-- Intermediate -->
-          <div class="education-item reveal">
-            <div class="education-dot"></div>
-            <div class="education-card">
-              <span class="education-date">2021</span>
-              <h3 class="education-degree">Intermediate (FSc)</h3>
-              <p class="education-school">Army Public School and College System, Okara Cantt</p>
-              <p class="education-detail">Percentage: 67%</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Volunteer Experience -->
-        <div class="volunteer-card reveal" style="margin-top: 3rem;">
-          <div class="volunteer-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path
-                d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
-            </svg>
-          </div>
-          <h3 class="volunteer-title">Rashan Drive — Community Food Distribution</h3>
-          <p class="volunteer-desc">
-            Organised food distribution for underprivileged families in Islamabad, demonstrating community leadership
-            and civic responsibility.
-          </p>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ===== Contact Section ===== -->
-    <section id="contact">
-      <div class="container">
-        <div class="contact-grid">
-
-          <!-- Contact Info -->
-          <div class="contact-info reveal-left">
-            <div>
-              <span class="section-badge">Get in Touch</span>
-              <h2 class="contact-info-title">
-                Let's Build Something <span class="gradient-text">Amazing</span> Together
-              </h2>
-              <p class="contact-info-text">
-                Have a project in mind or looking for a dedicated developer? Let's discuss how I can help bring your
-                ideas to life. I'm currently available for internships and junior developer roles.
-              </p>
-            </div>
-
-            <div class="contact-info-items">
-              <!-- Email -->
-              <div class="contact-info-item">
-                <div class="contact-info-icon">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect width="20" height="16" x="2" y="4" rx="2" />
-                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-                  </svg>
-                </div>
-                <div>
-                  <div class="contact-info-label">Email</div>
-                  <div class="contact-info-value">kumailabbas9246@gmail.com</div>
-                </div>
-              </div>
-
-              <!-- Phone -->
-              <div class="contact-info-item">
-                <div class="contact-info-icon">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path
-                      d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-                  </svg>
-                </div>
-                <div>
-                  <div class="contact-info-label">Phone</div>
-                  <div class="contact-info-value">03069560115</div>
-                </div>
-              </div>
-
-              <!-- Location -->
-              <div class="contact-info-item">
-                <div class="contact-info-icon">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
-                    <circle cx="12" cy="10" r="3" />
-                  </svg>
-                </div>
-                <div>
-                  <div class="contact-info-label">Location</div>
-                  <div class="contact-info-value">Islamabad, Pakistan</div>
-                </div>
-              </div>
-
-              <!-- LinkedIn -->
-              <div class="contact-info-item">
-                <div class="contact-info-icon">
-                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-                    <rect width="4" height="12" x="2" y="9" />
-                    <circle cx="4" cy="4" r="2" />
-                  </svg>
-                </div>
-                <div>
-                  <div class="contact-info-label">LinkedIn</div>
-                  <div class="contact-info-value">
-                    <a href="https://www.linkedin.com/in/kumail-abbas-909027379" target="_blank"
-                      rel="noopener noreferrer" style="color: var(--purple-400);">
-                      linkedin.com/in/kumail-abbas-909027379
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Contact Form -->
-          <div class="contact-form-wrapper reveal-right">
-            <div class="contact-form-card">
-              <h3>Send Me a Message</h3>
-              <form id="contact-form" action="https://formspree.io/f/xkjngqjb" method="POST">
-                <div class="form-row">
-                  <div class="form-group">
-                    <label for="name">Name *</label>
-                    <input type="text" id="name" name="name" placeholder="Your name" required />
-                  </div>
-                  <div class="form-group">
-                    <label for="email">Email *</label>
-                    <input type="email" id="email" name="email" placeholder="Your email" required />
-                  </div>
-                </div>
-                <div class="form-group">
-                  <label for="subject">Subject *</label>
-                  <input type="text" id="subject" name="subject" placeholder="Subject" required />
-                </div>
-                <div class="form-group">
-                  <label for="message">Message *</label>
-                  <textarea id="message" name="message" placeholder="Your message" required></textarea>
-                </div>
-                <button type="submit" class="btn-submit">Send Message</button>
-              </form>
-              <div id="form-message" class="form-message" style="display: none;"></div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- ===== Footer ===== -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-bottom">
-        <a href="#home" class="footer-logo">Kumail Abbas</a>
-        <p class="footer-copy">© 2025 Kumail Abbas. All rights reserved.</p>
-      </div>
-      <div class="footer-socials">
-        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="GitHub">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round">
-            <path
-              d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
-            <path d="M9 18c-4.51 2-5-2-7-2" />
-          </svg>
-        </a>
-        <a href="https://www.linkedin.com/in/kumail-abbas-909027379" target="_blank" rel="noopener noreferrer"
-          class="icon-btn" aria-label="LinkedIn">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round">
-            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-            <rect width="4" height="12" x="2" y="9" />
-            <circle cx="4" cy="4" r="2" />
-          </svg>
-        </a>
-        <a href="mailto:kumailabbas9246@gmail.com" class="icon-btn" aria-label="Email">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round">
-            <rect width="20" height="16" x="2" y="4" rx="2" />
-            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-          </svg>
-        </a>
-      </div>
-    </div>
-  </footer>
-
-  <!-- ===== AI Chatbot Floating Widget ===== -->
-  <div class="chatbot-widget" id="chatbot-widget">
-    <!-- Floating Trigger Button -->
-    <button class="chatbot-trigger" id="chatbot-trigger" aria-label="Open AI Assistant Chatbot">
-      <span class="chatbot-pulse"></span>
-      <div class="chatbot-trigger-icon">
-        <svg class="icon-bot" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2 2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" />
-          <rect width="18" height="12" x="3" y="8" rx="2" />
-          <path d="M9 12v2" />
-          <path d="M15 12v2" />
-        </svg>
-        <svg class="icon-close" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-          stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none">
-          <line x1="18" y1="6" x2="6" y2="18" />
-          <line x1="6" y1="6" x2="18" y2="18" />
-        </svg>
-      </div>
-      <span class="chatbot-badge">AI</span>
-      <div class="chatbot-tooltip">
-        <span>Ask AI about Kumail! ✨</span>
-      </div>
-    </button>
-
-    <!-- Chatbot Window Container -->
-    <div class="chatbot-window" id="chatbot-window" aria-hidden="true">
-      <!-- Header -->
-      <div class="chatbot-header">
-        <div class="chatbot-header-info">
-          <div class="chatbot-avatar">
-            <span>🤖</span>
-            <span class="status-online"></span>
-          </div>
-          <div>
-            <h3 class="chatbot-title">Kumail's AI Assistant</h3>
-            <p class="chatbot-subtitle"><span class="pulse-dot"></span> Ask me anything about Kumail</p>
-          </div>
-        </div>
-        <div class="chatbot-header-actions">
-          <button class="chatbot-action-btn" id="chatbot-sound-btn" title="Mute Sounds">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
-              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
-              <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
-            </svg>
-          </button>
-          <button class="chatbot-action-btn" id="chatbot-settings-btn" title="AI Settings">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path
-                d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
-              <circle cx="12" cy="12" r="3" />
-            </svg>
-          </button>
-          <button class="chatbot-action-btn" id="chatbot-clear-btn" title="Clear Chat History">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M3 6h18" />
-              <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
-              <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
-            </svg>
-          </button>
-          <button class="chatbot-action-btn" id="chatbot-close-btn" title="Close Chatbot">
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="18" y1="6" x2="6" y2="18" />
-              <line x1="6" y1="6" x2="18" y2="18" />
-            </svg>
-          </button>
-        </div>
-      </div>
-
-      <!-- Quick Action Suggested Chips -->
-      <div class="chatbot-quick-chips" id="chatbot-quick-chips">
-        <button class="chip-btn" data-query="🎓 What is your education and CGPA?">🎓 Education</button>
-        <button class="chip-btn" data-query="🛠️ What technical skills do you have?">🛠️ Skills</button>
-        <button class="chip-btn" data-query="🚀 Tell me about your featured projects">🚀 Projects</button>
-        <button class="chip-btn" data-query="📫 How can I contact or hire Kumail?">📫 Contact</button>
-        <button class="chip-btn" data-query="🎯 What are your career goals?">🎯 Goals</button>
-        <button class="chip-btn" data-query="📄 Download resume">📄 Resume</button>
-      </div>
-
-      <!-- Messages Body -->
-      <div class="chatbot-messages" id="chatbot-messages">
-        <!-- Initial Welcome Message -->
-        <div class="chat-msg bot-msg">
-          <div class="msg-avatar">🤖</div>
-          <div class="msg-content">
-            <p>Hi there! 👋 I'm <strong>Kumail's AI Assistant</strong>.</p>
-            <p>I can tell you all about Kumail Abbas's skills, projects, CGPA, education, contact info, and background.
-              What would you like to know?</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Input Form -->
-      <!-- Settings Modal -->
-      <div class="chatbot-settings-modal" id="chatbot-settings-modal">
-        <div class="settings-modal-content">
-          <div class="settings-modal-header">
-            <h4>⚙️ AI Settings</h4>
-            <button class="chatbot-action-btn" id="settings-close-btn" title="Close">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="18" y1="6" x2="6" y2="18" />
-                <line x1="6" y1="6" x2="18" y2="18" />
-              </svg>
-            </button>
-          </div>
-          <p class="settings-desc">Enter your Google Gemini API key to enable AI-powered responses for complex
-            questions. Without a key, the local knowledge base will be used.</p>
-          <div class="settings-input-group">
-            <label for="gemini-api-key">Gemini API Key</label>
-            <input type="password" id="gemini-api-key" placeholder="AIzaSy..." autocomplete="off" />
-          </div>
-          <button class="settings-save-btn" id="settings-save-btn">💾 Save Settings</button>
-          <p class="settings-note">🔒 Your key is stored locally and never sent to any server except Google's API.</p>
-        </div>
-      </div>
-
-      <!-- Input Form -->
-      <form class="chatbot-input-form" id="chatbot-input-form">
-        <button type="button" class="voice-mic-btn" id="voice-mic-btn" aria-label="Voice Input" title="Voice Input">
-          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
-            <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
-            <line x1="12" x2="12" y1="19" y2="22" />
-          </svg>
-          <span class="voice-waves">
-            <span class="voice-wave"></span>
-            <span class="voice-wave"></span>
-            <span class="voice-wave"></span>
-          </span>
-        </button>
-        <input type="text" id="chatbot-input" class="chatbot-input" placeholder="Type a message or question..."
-          autocomplete="off" required />
-        <button type="submit" class="chatbot-send-btn" id="chatbot-send-btn" aria-label="Send message">
-          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="22" y1="2" x2="11" y2="13" />
-            <polygon points="22 2 15 22 11 13 2 9 22 2" />
-          </svg>
-        </button>
-      </form>
-    </div>
+    <footer>&copy; 2026 Kumail Abbas • Built for CodeAlpha Internship</footer>
   </div>
-
-  <script src="script.js"></script>
 </body>
-
 </html>

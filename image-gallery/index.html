@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lumière Gallery — A Curated Photography Collection</title>
+  <meta name="description" content="Lumière Gallery — an exquisite, curated photography collection featuring high-resolution captures with interactive tone filters, immersive lightbox view, and seamless downloads.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Italiana&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,400&display=swap" rel="stylesheet">
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Ambient Decorative Background Glows -->
+  <div class="ambient-glow glow-top-left" aria-hidden="true"></div>
+  <div class="ambient-glow glow-bottom-right" aria-hidden="true"></div>
+
+  <!-- Header Section -->
+  <header class="site-header">
+    <div class="header-top-bar">
+      <div class="brand-badge">
+        <span class="badge-dot"></span>
+        <span class="badge-text">Curated Edition 2026</span>
+      </div>
+
+      <div class="header-actions">
+        <!-- Favorites Counter Chip -->
+        <button class="header-action-btn" id="favorites-quick-btn" title="View Liked Photos" aria-label="View Favorites">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+          <span class="action-label">Liked</span>
+          <span class="header-fav-count" id="header-fav-count">0</span>
+        </button>
+
+        <!-- Theme Toggle Button -->
+        <button class="header-action-btn" id="theme-toggle" title="Toggle Dark / Light Theme" aria-label="Toggle Theme">
+          <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="header-title-container">
+      <p class="eyebrow">A Curated Collection of Light & Atmosphere</p>
+      <h1 class="main-title">Lumière</h1>
+      <p class="main-title-accent">Gallery</p>
+      <p class="subtitle">An exquisite visual journey through light, nature, architecture, and the quiet poetry of distant places.</p>
+      <div class="hero-decorative-line" aria-hidden="true"></div>
+    </div>
+  </header>
+
+  <!-- Interactive Controls Bar -->
+  <section class="controls-wrapper" aria-label="Gallery Controls">
+    
+    <!-- Top Filter Controls Row: Search & Visual Tone Effects -->
+    <div class="controls-top-row">
+      <!-- Search Input -->
+      <div class="search-box-container">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input 
+          type="text" 
+          id="search-input" 
+          class="search-input" 
+          placeholder="Search by title, location, tag, or camera..." 
+          aria-label="Search gallery"
+          autocomplete="off"
+        >
+        <button id="search-clear-btn" class="search-clear-btn" aria-label="Clear search" title="Clear search">&times;</button>
+      </div>
+
+      <!-- Live Photo Tone Filter Selector -->
+      <div class="tone-filters-group" aria-label="Visual tone filter presets">
+        <span class="control-section-label">
+          <svg class="label-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M12 2a10 10 0 0 1 0 20z" fill="currentColor"></path>
+          </svg>
+          Tone:
+        </span>
+        <div class="tone-pills" id="tone-pills">
+          <button class="tone-btn active" data-tone="normal" title="Natural original tone">Natural</button>
+          <button class="tone-btn" data-tone="vivid" title="Vibrant and saturated">Vivid</button>
+          <button class="tone-btn" data-tone="noir" title="Dramatic black & white">Noir</button>
+          <button class="tone-btn" data-tone="cinematic" title="Cinematic teal & warm gold">Cinematic</button>
+          <button class="tone-btn" data-tone="vintage" title="Warm analog sepia film">Vintage</button>
+          <button class="tone-btn" data-tone="nordic" title="Crisp cold blue hues">Nordic</button>
+        </div>
+      </div>
+
+      <!-- Layout & Sort Controls -->
+      <div class="layout-sort-group">
+        <!-- Sort Dropdown -->
+        <div class="custom-select-wrapper">
+          <label for="sort-select" class="visually-hidden">Sort gallery</label>
+          <select id="sort-select" class="sort-select" aria-label="Sort gallery">
+            <option value="featured">Sort: Featured</option>
+            <option value="newest">Sort: Newest First</option>
+            <option value="likes">Sort: Most Liked ♥</option>
+            <option value="title-asc">Sort: Title (A–Z)</option>
+          </select>
+        </div>
+
+        <!-- Grid Layout Switcher Buttons -->
+        <div class="layout-toggle-buttons" role="group" aria-label="Gallery layout styles">
+          <button class="layout-btn active" data-layout="grid" title="Uniform 4:5 Grid Layout" aria-label="Uniform Grid View">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="7" height="7"></rect>
+              <rect x="14" y="3" width="7" height="7"></rect>
+              <rect x="14" y="14" width="7" height="7"></rect>
+              <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+          </button>
+          <button class="layout-btn" data-layout="masonry" title="Dynamic Masonry Layout" aria-label="Masonry View">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="7" height="11"></rect>
+              <rect x="14" y="3" width="7" height="6"></rect>
+              <rect x="14" y="12" width="7" height="9"></rect>
+              <rect x="3" y="17" width="7" height="4"></rect>
+            </svg>
+          </button>
+          <button class="layout-btn" data-layout="wide" title="Cinematic Wide Layout" aria-label="Wide Banner View">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="4" width="18" height="6"></rect>
+              <rect x="3" y="14" width="18" height="6"></rect>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Category Filter Bar Tabs -->
+    <nav class="category-filter-bar" id="filter-bar" aria-label="Filter gallery by category"></nav>
+
+    <!-- Active Filter Status & Reset -->
+    <div class="filter-status-row" id="filter-status-row" style="display: none;">
+      <span class="status-text" id="status-text">Showing 24 photos</span>
+      <button class="reset-filters-btn" id="reset-filters-btn">Reset Filters</button>
+    </div>
+  </section>
+
+  <!-- Main Gallery Grid -->
+  <main class="gallery-container" id="gallery-container">
+    <div class="gallery layout-grid tone-normal" id="gallery" aria-live="polite"></div>
+    
+    <!-- Empty State Message -->
+    <div class="gallery-empty-state" id="gallery-empty-state" style="display: none;">
+      <div class="empty-icon">🔍</div>
+      <h3>No captures found</h3>
+      <p>Try adjusting your search keywords or switching category filters.</p>
+      <button class="empty-reset-btn" id="empty-reset-btn">View All Frames</button>
+    </div>
+  </main>
+
+  <!-- Interactive Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Full-screen Image Viewer" tabindex="-1">
+    <!-- Slideshow Progress Bar -->
+    <div class="slideshow-progress" id="slideshow-progress"></div>
+
+    <!-- Top Action Toolbar -->
+    <div class="lightbox-top-toolbar">
+      <div class="lightbox-header-meta">
+        <span class="lightbox-badge" id="lightbox-badge">No. 001</span>
+        <span class="lightbox-category-tag" id="lightbox-category-tag">Nature</span>
+      </div>
+
+      <div class="lightbox-tools">
+        <!-- Slideshow Auto-Play Toggle -->
+        <button class="tool-btn" id="lightbox-slideshow" title="Play Slideshow (Spacebar)" aria-label="Play Slideshow">
+          <svg class="icon icon-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+          </svg>
+          <svg class="icon icon-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: none;">
+            <rect x="6" y="4" width="4" height="16"></rect>
+            <rect x="14" y="4" width="4" height="16"></rect>
+          </svg>
+        </button>
+
+        <!-- Zoom In -->
+        <button class="tool-btn" id="lightbox-zoom-in" title="Zoom In (+)" aria-label="Zoom In">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            <line x1="11" y1="8" x2="11" y2="14"></line>
+            <line x1="8" y1="11" x2="14" y2="11"></line>
+          </svg>
+        </button>
+
+        <!-- Zoom Out -->
+        <button class="tool-btn" id="lightbox-zoom-out" title="Zoom Out (-)" aria-label="Zoom Out">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            <line x1="8" y1="11" x2="14" y2="11"></line>
+          </svg>
+        </button>
+
+        <!-- Reset Zoom (Visible when zoomed) -->
+        <button class="tool-btn" id="lightbox-zoom-reset" title="Reset Zoom" aria-label="Reset Zoom" style="display: none;">
+          <span style="font-size: 0.75rem; font-family: var(--font-mono); font-weight: 600;">1:1</span>
+        </button>
+
+        <!-- Favorite Button in Lightbox -->
+        <button class="tool-btn" id="lightbox-favorite-btn" title="Like / Favorite (L)" aria-label="Like Photo">
+          <svg class="icon icon-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+        </button>
+
+        <!-- Toggle EXIF Info Panel -->
+        <button class="tool-btn" id="lightbox-info-btn" title="View EXIF & Details (I)" aria-label="Toggle Image Details">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+        </button>
+
+        <!-- Fullscreen Button -->
+        <button class="tool-btn" id="lightbox-fullscreen" title="Toggle Fullscreen (F)" aria-label="Toggle Fullscreen">
+          <svg class="icon icon-maximize" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
+          </svg>
+        </button>
+
+        <!-- Download Button -->
+        <button class="tool-btn" id="lightbox-download" title="Download Image (D)" aria-label="Download Image">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+        </button>
+
+        <!-- Share / Copy Link Button -->
+        <button class="tool-btn" id="lightbox-share" title="Share / Copy Link" aria-label="Share Image">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
+            <polyline points="16 6 12 2 8 6"></polyline>
+            <line x1="12" y1="2" x2="12" y2="15"></line>
+          </svg>
+        </button>
+
+        <!-- Close Lightbox -->
+        <button class="tool-btn lightbox-close" id="lightbox-close" title="Close Viewer (Esc)" aria-label="Close Lightbox">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation Buttons -->
+    <button class="lightbox-nav lightbox-prev" id="lightbox-prev" title="Previous Image (Left Arrow)" aria-label="Previous Image">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+    </button>
+
+    <button class="lightbox-nav lightbox-next" id="lightbox-next" title="Next Image (Right Arrow)" aria-label="Next Image">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <polyline points="9 18 15 12 9 6"></polyline>
+      </svg>
+    </button>
+
+    <!-- Center Stage Image Area -->
+    <div class="lightbox-stage" id="lightbox-stage">
+      <div class="lightbox-viewport" id="lightbox-viewport">
+        <div class="lightbox-img-wrapper" id="lightbox-img-wrapper">
+          <img class="lightbox-image" id="lightbox-image" src="" alt="">
+        </div>
+      </div>
+
+      <!-- Slide-in EXIF & Information Panel -->
+      <aside class="lightbox-info-drawer" id="lightbox-info-drawer" aria-label="Photo Details">
+        <div class="drawer-header">
+          <h3>Shot Specifications</h3>
+          <button class="drawer-close-btn" id="drawer-close-btn" aria-label="Close details">&times;</button>
+        </div>
+        <div class="drawer-body">
+          <div class="drawer-meta-item">
+            <span class="meta-title">Title</span>
+            <span class="meta-desc" id="drawer-title">—</span>
+          </div>
+          <div class="drawer-meta-item">
+            <span class="meta-title">Location</span>
+            <span class="meta-desc" id="drawer-location">—</span>
+          </div>
+          <div class="drawer-meta-item">
+            <span class="meta-title">Photographer</span>
+            <span class="meta-desc" id="drawer-photographer">—</span>
+          </div>
+          <div class="drawer-meta-item">
+            <span class="meta-title">Camera Gear</span>
+            <span class="meta-desc font-mono" id="drawer-camera">—</span>
+          </div>
+          <div class="drawer-meta-grid">
+            <div>
+              <span class="meta-title">Aperture</span>
+              <span class="meta-desc font-mono" id="drawer-aperture">—</span>
+            </div>
+            <div>
+              <span class="meta-title">Shutter</span>
+              <span class="meta-desc font-mono" id="drawer-shutter">—</span>
+            </div>
+            <div>
+              <span class="meta-title">ISO</span>
+              <span class="meta-desc font-mono" id="drawer-iso">—</span>
+            </div>
+            <div>
+              <span class="meta-title">Focal Length</span>
+              <span class="meta-desc font-mono" id="drawer-focal">—</span>
+            </div>
+          </div>
+          <div class="drawer-meta-item" style="margin-top: 1rem;">
+            <span class="meta-title">Story & Field Notes</span>
+            <p class="drawer-narrative" id="drawer-narrative">—</p>
+          </div>
+          <div class="drawer-tags" id="drawer-tags"></div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Bottom Caption & Quick Scrub Thumbnail Bar -->
+    <div class="lightbox-bottom-bar">
+      <div class="lightbox-caption-row">
+        <div class="lightbox-caption-text">
+          <span class="lightbox-title" id="lightbox-title"></span>
+          <span class="lightbox-location" id="lightbox-location"></span>
+        </div>
+        <div class="lightbox-counter-badge" id="lightbox-counter">1 / 24</div>
+      </div>
+
+      <!-- Thumbnail Carousel Strip -->
+      <div class="lightbox-thumbnails-container">
+        <div class="lightbox-thumbnails-track" id="lightbox-thumbnails-track"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Feedback Container -->
+  <div class="toast-container" id="toast-container" aria-live="assertive"></div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-copyright">© 2026 Lumière Gallery — Crafted with Pure HTML, CSS & JavaScript</p>
+      <div class="footer-links">
+        <span class="keyboard-hint"><kbd>←</kbd> <kbd>→</kbd> Navigate</span>
+        <span class="keyboard-hint"><kbd>Space</kbd> Slideshow</span>
+        <span class="keyboard-hint"><kbd>Esc</kbd> Close</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Script -->
+  <script src="script.js"></script>
+</body>
+</html>
